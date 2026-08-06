@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "App users with role-based permissions",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string" },
+        "qrCodeId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "memberships": {
+      "title": "Membership",
+      "description": "User gym membership plans and subscriptions",
+      "properties": {
+        "userId": { "type": "string" },
+        "planName": { "type": "string" },
+        "price": { "type": "number" },
+        "purchaseDate": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "status": { "type": "string" },
+        "qrCodeId": { "type": "string" }
+      },
+      "required": ["userId", "planName", "expiryDate", "status"]
+    },
+    "payments": {
+      "title": "Payment",
+      "description": "Membership and store purchase receipts",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "amount": { "type": "number" },
+        "planName": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "paymentDate": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["userId", "amount", "invoiceNumber"]
+    },
+    "attendance": {
+      "title": "Attendance",
+      "description": "Member QR check-in records",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "memberEmail": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "type": { "type": "string" }
+      },
+      "required": ["userId", "timestamp"]
+    },
+    "bookings": {
+      "title": "Booking",
+      "description": "Class and personal trainer bookings",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["userId", "title", "date", "status"]
+    },
+    "classes": {
+      "title": "Gym Class",
+      "description": "Scheduled fitness classes",
+      "properties": {
+        "title": { "type": "string" },
+        "instructorName": { "type": "string" },
+        "category": { "type": "string" },
+        "capacity": { "type": "number" },
+        "enrolledCount": { "type": "number" },
+        "scheduleTime": { "type": "string" }
+      },
+      "required": ["title", "instructorName", "capacity"]
+    },
+    "workouts": {
+      "title": "Workout Plan",
+      "description": "Customized fitness routines for members",
+      "properties": {
+        "userId": { "type": "string" },
+        "trainerId": { "type": "string" },
+        "title": { "type": "string" },
+        "level": { "type": "string" }
+      },
+      "required": ["userId", "title"]
+    },
+    "dietPlans": {
+      "title": "Diet Plan",
+      "description": "Nutrition and macro tracking plans",
+      "properties": {
+        "userId": { "type": "string" },
+        "trainerId": { "type": "string" },
+        "title": { "type": "string" },
+        "dailyCalories": { "type": "number" }
+      },
+      "required": ["userId", "title"]
+    },
+    "measurements": {
+      "title": "Body Measurement",
+      "description": "Weight, BMI, and body progress history",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "weight": { "type": "number" },
+        "bmi": { "type": "number" }
+      },
+      "required": ["userId", "date", "weight"]
+    },
+    "notifications": {
+      "title": "Notification",
+      "description": "User in-app notifications and alerts",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "title", "message"]
+    },
+    "trainers": {
+      "title": "Trainer",
+      "description": "Gym trainers directory",
+      "properties": {
+        "name": { "type": "string" },
+        "specialization": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["name", "specialization"]
+    },
+    "products": {
+      "title": "Store Product",
+      "description": "Gym supplements, apparel, and merchandise",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "stock": { "type": "number" }
+      },
+      "required": ["name", "price", "stock"]
+    },
+    "orders": {
+      "title": "Store Order",
+      "description": "Purchases from store",
+      "properties": {
+        "userId": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "orderStatus": { "type": "string" }
+      },
+      "required": ["userId", "totalAmount"]
+    },
+    "blogs": {
+      "title": "Blog Post",
+      "description": "Fitness articles and tip posts",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "content": { "type": "string" }
+      },
+      "required": ["title", "content"]
+    },
+    "gallery": {
+      "title": "Gallery Image",
+      "description": "Gym facility showcase photos",
+      "properties": {
+        "title": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["imageUrl"]
+    },
+    "testimonials": {
+      "title": "Testimonial",
+      "description": "Member success stories",
+      "properties": {
+        "name": { "type": "string" },
+        "content": { "type": "string" },
+        "rating": { "type": "number" }
+      },
+      "required": ["name", "content"]
+    },
+    "settings": {
+      "title": "System Settings",
+      "description": "Global gym configuration",
+      "properties": {
+        "gymName": { "type": "string" }
+      },
+      "required": ["gymName"]
+    }
+  }
+}

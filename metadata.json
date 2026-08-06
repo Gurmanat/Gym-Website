@@ -1,0 +1,6 @@
+{
+  "name": "Ozmo Gym & Spa",
+  "description": "Ozmo Gym & Spa - Premier Gym and Fitness Center in Jagraon, Punjab, India. Rated 4.6★ based on 76 Google Reviews.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
